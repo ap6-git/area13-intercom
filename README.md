@@ -55,7 +55,7 @@ Copy the downloaded module into:
 garrysmod/lua/bin/
 ```
 
-Create the `bin` directory if it does not already exist. Keep the module's `gmsv_pcmstream` filename and platform suffix as provided. The addon looks for a file matching `gmsv_pcmstream*.dll` in this directory and loads the module with `require("pcmstream")`.
+Create the `bin` directory if it does not already exist. Keep the module's `gmsv_pcmstream` filename and platform suffix as provided; do not rename the binary.
 
 **This is a server installation.** The binary belongs in the server's `garrysmod/lua/bin/` folder, not in a player's client folder.
 
@@ -87,7 +87,7 @@ lua/autorun/server/area13_intercom.lua
 
 To add a line:
 
-1. Create your announcement as a `.wav` file. For example, `containment_warning.wav`.
+1. Create your announcement as a `.wav` file. For example, `containment_warning.wav`. (The WAV must be exported as 44100hz 16-bit **mono**, or you should prepare for unforseen consequences.)
 2. Put it in `sound/a13_intercom/`.
 3. Open `lua/autorun/server/area13_intercom.lua` and add its filename to `A13.Intercom.Lines`:
 
