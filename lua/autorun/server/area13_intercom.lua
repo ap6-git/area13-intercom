@@ -88,7 +88,7 @@ A13.Intercom.EntLocations = {
     {Vector(722.531250, -5549.062500, -6798.343750), Angle(0, 180, 45), "D-Block"},
     {Vector(-208.875000, -5140.406250, -6799.656250), Angle(0, 180, 45), "D-Block"},
     {Vector(-1121.562500, -4123.000000, -6798.687500), Angle(0, 0, 45), "Facility"},
-    {Vector(3356.593750 -644.343750 -7065.343750), Angle(0, -90, 45), "Facility"},
+    {Vector(3356.593750, -644.343750, -7065.343750), Angle(0, -90, 45), "Facility"},
 }
 
 -- Selects a voice line from A13.Intercom.Lines, returns the filename of the selected line.

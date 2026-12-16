@@ -55,12 +55,10 @@ function ENT:Think()
     end
 end
 
-
-
 function ENT:StartBroadcast(ply)
     if pcmstream != nil then
-        pcmstream.SetEffect(ply, 'gain', 8)
-        pcmstream.SetEffect(ply, 'desample', 1)
+        pcmstream.SetEffect(ply, 'gain', 5)
+        pcmstream.SetEffect(ply, 'desample', 1.7)
         pcmstream.SetEffect(ply, 'bitcrush', 2)
         pcmstream.SetEffect(ply, 'highpass', 1500)
         pcmstream.SetEffect(ply, 'lowpass', 10000)
@@ -103,10 +101,10 @@ function ENT:GetBroadcaster()
 end
 
 function ENT:SetBeingUsed(used)
-    A13.Intercom.VoiceRegions[self:GetLocation()].Available = used
+    A13.Intercom.VoiceRegions[self:GetLocation()].Available = !used
     self:SetNWBool("BeingUsed", used)
 end
 
 function ENT:GetBeingUsed()
-    return A13.Intercom.VoiceRegions[self:GetLocation()].Available
+    return !A13.Intercom.VoiceRegions[self:GetLocation()].Available
 end
