@@ -8,6 +8,7 @@ A13.Intercom.VoiceEnabled = false
 A13.Intercom.VoiceChunkDuration = 0.25
 A13.Intercom.VoiceModule = nil
 A13.Intercom.TalkingPlayers = A13.Intercom.TalkingPlayers or {}
+local mapIsA13 = true
 
 util.AddNetworkString("A13_Intercom_PlaySound")
 util.AddNetworkString("A13_Intercom_SendPositions")
@@ -173,7 +174,10 @@ function A13.Intercom.SpawnIntercoms()
 end
 
 hook.Add("InitPostEntity", "A13.Intercom.IPE", function()
-    if !string.find(game.GetMap(), "area13_v3", 1, true) then return end
+    if !string.find(game.GetMap(), "area13_v3", 1, true) then 
+        mapIsA13 = false
+        return 
+    end
 
     A13.Intercom.FindPlayPositions()
 
@@ -196,6 +200,8 @@ hook.Add("InitPostEntity", "A13.Intercom.IPE", function()
 end)
 
 hook.Add("PostCleanupMap", "A13.Intercom.PCM", function()
+    if !mapIsA13 then return end
+
     if pcmstream == nil then return end
     
     A13.Intercom.FindPlayPositions()
@@ -203,6 +209,7 @@ hook.Add("PostCleanupMap", "A13.Intercom.PCM", function()
 end)
 
 hook.Add("PCMStream", "A13.Intercom.BroadcastPCM", function(ply, pcm, sampleRate)
+    if !mapIsA13 then return end
     if !IsValid(ply) or !ply:IsPlayer() then return end
     if A13.Intercom.TalkingPlayers[ply] == nil then return end
 
@@ -229,10 +236,12 @@ end)
 local load_queue = {}
 
 hook.Add( "PlayerInitialSpawn", "A13_Intercom_PIS", function( ply )
+    if !mapIsA13 then return end
 	load_queue[ ply ] = true
 end )
 
 hook.Add( "StartCommand", "A13_Intercom_SC", function( ply, cmd )
+    if !mapIsA13 then return end
 	if load_queue[ ply ] and not cmd:IsForced() then
 		load_queue[ ply ] = nil
 
