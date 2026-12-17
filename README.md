@@ -7,13 +7,9 @@ A Garry's Mod intercom addon made specifically for **`rp_armed_containment_area1
 
 ## Features
 
-- Plays weighted, prerecorded announcements from the map's speaker locations.
-- Chooses speaker positions dynamically so announcements play from speakers near each listener.
+- Plays weighted, prerecorded announcements around the facility
 - Provides player-operated live intercoms when `gmsv_pcmstream` is installed.
-- Separates live intercom broadcasts into **D-Block** and **Facility** regions. D-Block uses its own speaker positions; Facility uses the facility-wide speaker positions.
-- Includes configurable opening and closing sounds for live broadcasts.
-
-The addon checks the current map name for `area13_v3` before initializing. It is designed around the speaker entities and coordinates in `rp_armed_containment_area13_v3` and is not intended as a general-purpose intercom system for other maps.
+- Live intercom broadcasts are separated into **D-Block** and **Facility** regions, with more being able to be configured to your liking.
 
 ## Installation
 
@@ -21,9 +17,9 @@ The addon checks the current map name for `area13_v3` before initializing. It is
 2. Make sure the folder structure is not nested an extra level. The addon folder should contain the `lua/` and `sound/` folders directly.
 3. Start or change the server to **`rp_armed_containment_area13_v3`**.
 
-That's all that is needed for the prerecorded announcements. They start automatically after the map initializes. No binary module is needed for this basic functionality.
+That's all that is needed for the prerecorded announcements. They start automatically after the map initializes.
 
-## Optional: Enable live intercoms with `gmsv_pcmstream`
+## Optional: Enable live intercoms by installing `gmsv_pcmstream`
 
 Live intercom functionality requires the **server-side** `gmsv_pcmstream` binary. The prerecorded announcement system does not.
 
@@ -35,9 +31,7 @@ Run this command in the **dedicated server console**:
 lua_run print("jit.os:", jit.os, "jit.arch:", jit.arch)
 ```
 
-Use both values when choosing a download. Do not choose a build based only on the computer you play the game from; the binary must match the machine and architecture running the Garry's Mod server.
-
-Common values are:
+Refer to the table below to determine which gmsv_pcmstream library to install:
 
 | `jit.os` | `jit.arch` | Build to download |
 | --- | --- | --- |
@@ -50,10 +44,8 @@ Common values are:
 
 Get `gmsv_pcmstream` from the project repository:
 
-- [gmsv_pcmstream on GitHub](https://github.com/ap6-git/gmsv_pcmstream)
-- [Pre-compiled binaries (GitHub tags)](https://github.com/ap6-git/gmsv_pcmstream/tags)
-
-The tags include pre-compiled Windows and Linux binaries for both 32-bit and 64-bit servers. Download the binary that matches **both** `jit.os` and `jit.arch` from the previous step.
+- [Click here to download the gmsv_pcmstream binaries](https://github.com/ap6-git/gmsv_pcmstream/tags)
+Download the binary that matches **both** `jit.os` and `jit.arch` from the previous step.
 
 ### 3. Install it on the server
 
@@ -63,7 +55,7 @@ Copy the downloaded module into:
 garrysmod/lua/bin/
 ```
 
-Create the `bin` directory if it does not already exist. Keep the module's `gmsv_pcmstream` filename and platform suffix as provided. The addon looks for a file matching `gmsv_pcmstream*.dll` in this directory and loads the module with `require("pcmstream")`.
+Create the `bin` directory if it does not already exist. Keep the module's `gmsv_pcmstream` filename and platform suffix as provided; do not rename the binary.
 
 **This is a server installation.** The binary belongs in the server's `garrysmod/lua/bin/` folder, not in a player's client folder.
 
@@ -75,7 +67,7 @@ Restart the server or change the map back to `rp_armed_containment_area13_v3`. W
 [A13] Initialized PCMStream Module!
 ```
 
-The live intercom entities are then created by the addon. Players can use an intercom with the normal **Use** key to start broadcasting; using it again stops their broadcast. Intercoms are divided between the D-Block and Facility regions.
+The live intercom entities are then automatically created by the addon. Players can use an intercom with the normal **Use** key to start broadcasting; using it again stops their broadcast. Intercoms are divided between the D-Block and Facility regions.
 
 If the module fails to load, double-check the server's `jit.os` and `jit.arch`, and make sure the binary in `lua/bin/` is the matching build. The prerecorded announcements will still work without it.
 
@@ -95,7 +87,7 @@ lua/autorun/server/area13_intercom.lua
 
 To add a line:
 
-1. Create your announcement as a `.wav` file. For example, `containment_warning.wav`.
+1. Create your announcement as a `.wav` file. For example, `containment_warning.wav`. (The WAV must be exported as 44100hz 16-bit **mono**, or you should prepare for unforseen consequences.)
 2. Put it in `sound/a13_intercom/`.
 3. Open `lua/autorun/server/area13_intercom.lua` and add its filename to `A13.Intercom.Lines`:
 
